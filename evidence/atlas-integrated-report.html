@@ -1,0 +1,563 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>PolicyLens evidence</title><h1>PolicyLens AI | Evidence report</h1><p>Explicit policy model only. Native compiler results are reported for each assessed policy when available. Compilation is not runtime verification or security certification.</p><h2>Original candidate</h2><p>Model: BLOCK · Release: BLOCK · Native compiler: PASS</p><p>Contracts satisfied: 2/4</p><h2>Proposed correction</h2><p>Model: PASS · Release: PASS · Native compiler: PASS</p><p>Contracts satisfied: 4/4</p><h2>Complete machine-readable evidence</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  "before": {
+    "schema": 1,
+    "scope": "explicit grants and declared settypeid reachability; not runtime effective privilege",
+    "model_status": "BLOCK",
+    "release_status": "BLOCK",
+    "native_status": "PASS",
+    "approved": true,
+    "hashes": {
+      "baseline": "29c57d2f5aa22edd96821a6cbed6a6293f95394cda9d0e9e3b8ee6b25bdad469",
+      "candidate": "f9c96473b8c6a50b1ff3b455ec0b2abe0373ec373a75cfba824776c7eebb0672",
+      "contracts": "ad5f1fd9a1ec02185c670beeb0296a16a1e395539a75921ec2eeb544c3087d27"
+    },
+    "issues": {
+      "baseline": [],
+      "candidate": []
+    },
+    "contract_errors": [],
+    "contracts": [
+      {
+        "id": "SC-01",
+        "status": "FAIL",
+        "actual": [
+          "*"
+        ],
+        "lines": [
+          7
+        ],
+        "contract": {
+          "id": "SC-01",
+          "op": "forbid",
+          "subject": "telemetry_t",
+          "domain": "nonroot",
+          "intent": "Non-root telemetry must not connect to control.",
+          "name": "control_t",
+          "kind": "channel"
+        }
+      },
+      {
+        "id": "SC-02",
+        "status": "FAIL",
+        "actual": [
+          [
+            100,
+            199
+          ]
+        ],
+        "lines": [
+          8
+        ],
+        "contract": {
+          "id": "SC-02",
+          "op": "limit",
+          "subject": "telemetry_t",
+          "domain": "nonroot",
+          "intent": "Limit telemetry nonroot setuid grants to 100-110.",
+          "name": "setuid",
+          "kind": "ability",
+          "values": [
+            [
+              100,
+              110
+            ]
+          ]
+        }
+      },
+      {
+        "id": "SC-03",
+        "status": "PASS",
+        "actual": [
+          "*"
+        ],
+        "lines": [
+          5
+        ],
+        "contract": {
+          "id": "SC-03",
+          "op": "require",
+          "subject": "telemetry_t",
+          "domain": "nonroot",
+          "intent": "Preserve telemetry logging channel.",
+          "name": "logger_t",
+          "kind": "channel"
+        }
+      },
+      {
+        "id": "SC-04",
+        "status": "PASS",
+        "actual": [
+          [
+            200,
+            200
+          ]
+        ],
+        "lines": [
+          9
+        ],
+        "contract": {
+          "id": "SC-04",
+          "op": "require",
+          "subject": "logger_t",
+          "domain": "nonroot",
+          "intent": "Preserve logger UID 200.",
+          "name": "setuid",
+          "kind": "ability",
+          "values": [
+            [
+              200,
+              200
+            ]
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "PL-5ba8d0f0ed85",
+        "kind": "added",
+        "key": [
+          "logger_t",
+          "nonroot",
+          "ability",
+          "setuid"
+        ],
+        "before": [],
+        "after": [
+          [
+            200,
+            200
+          ]
+        ],
+        "baseline_lines": [],
+        "candidate_lines": [
+          9
+        ]
+      },
+      {
+        "id": "PL-64499667386e",
+        "kind": "added",
+        "key": [
+          "logger_t",
+          "root",
+          "ability",
+          "setuid"
+        ],
+        "before": [],
+        "after": [
+          [
+            200,
+            200
+          ]
+        ],
+        "baseline_lines": [],
+        "candidate_lines": [
+          9
+        ]
+      },
+      {
+        "id": "PL-f4fe825b3c2b",
+        "kind": "expanded",
+        "key": [
+          "telemetry_t",
+          "nonroot",
+          "ability",
+          "setuid"
+        ],
+        "before": [
+          [
+            100,
+            110
+          ]
+        ],
+        "after": [
+          [
+            100,
+            199
+          ]
+        ],
+        "baseline_lines": [
+          7
+        ],
+        "candidate_lines": [
+          8
+        ]
+      },
+      {
+        "id": "PL-fb87b1a28475",
+        "kind": "added",
+        "key": [
+          "telemetry_t",
+          "nonroot",
+          "channel",
+          "control_t"
+        ],
+        "before": [],
+        "after": [
+          "*"
+        ],
+        "baseline_lines": [],
+        "candidate_lines": [
+          7
+        ]
+      },
+      {
+        "id": "PL-c66a07aec61a",
+        "kind": "expanded",
+        "key": [
+          "telemetry_t",
+          "root",
+          "ability",
+          "setuid"
+        ],
+        "before": [
+          [
+            100,
+            110
+          ]
+        ],
+        "after": [
+          [
+            100,
+            199
+          ]
+        ],
+        "baseline_lines": [
+          7
+        ],
+        "candidate_lines": [
+          8
+        ]
+      },
+      {
+        "id": "PL-acba8fd593f0",
+        "kind": "added",
+        "key": [
+          "telemetry_t",
+          "root",
+          "channel",
+          "control_t"
+        ],
+        "before": [],
+        "after": [
+          "*"
+        ],
+        "baseline_lines": [],
+        "candidate_lines": [
+          7
+        ]
+      }
+    ],
+    "types": [
+      "control_t",
+      "logger_t",
+      "telemetry_t"
+    ],
+    "paths": [],
+    "native_evidence": {
+      "compiler": "secpolcompile.exe",
+      "method": "local host validation without -o; normalized UTF-8 input hashes",
+      "records": [
+        {
+          "role": "baseline",
+          "sha256": "29c57d2f5aa22edd96821a6cbed6a6293f95394cda9d0e9e3b8ee6b25bdad469",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "status": "PASS"
+        },
+        {
+          "role": "candidate",
+          "sha256": "f9c96473b8c6a50b1ff3b455ec0b2abe0373ec373a75cfba824776c7eebb0672",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "after": {
+    "schema": 1,
+    "scope": "explicit grants and declared settypeid reachability; not runtime effective privilege",
+    "model_status": "PASS",
+    "release_status": "PASS",
+    "native_status": "PASS",
+    "approved": true,
+    "hashes": {
+      "baseline": "29c57d2f5aa22edd96821a6cbed6a6293f95394cda9d0e9e3b8ee6b25bdad469",
+      "candidate": "3d5aeb285a0609216aa1b71c9db4d3ec7d18279eaf3ed7e18264a5a750eab9ee",
+      "contracts": "ad5f1fd9a1ec02185c670beeb0296a16a1e395539a75921ec2eeb544c3087d27"
+    },
+    "issues": {
+      "baseline": [],
+      "candidate": []
+    },
+    "contract_errors": [],
+    "contracts": [
+      {
+        "id": "SC-01",
+        "status": "PASS",
+        "actual": [],
+        "lines": [],
+        "contract": {
+          "id": "SC-01",
+          "op": "forbid",
+          "subject": "telemetry_t",
+          "domain": "nonroot",
+          "intent": "Non-root telemetry must not connect to control.",
+          "name": "control_t",
+          "kind": "channel"
+        }
+      },
+      {
+        "id": "SC-02",
+        "status": "PASS",
+        "actual": [
+          [
+            100,
+            110
+          ]
+        ],
+        "lines": [
+          6
+        ],
+        "contract": {
+          "id": "SC-02",
+          "op": "limit",
+          "subject": "telemetry_t",
+          "domain": "nonroot",
+          "intent": "Limit telemetry nonroot setuid grants to 100-110.",
+          "name": "setuid",
+          "kind": "ability",
+          "values": [
+            [
+              100,
+              110
+            ]
+          ]
+        }
+      },
+      {
+        "id": "SC-03",
+        "status": "PASS",
+        "actual": [
+          "*"
+        ],
+        "lines": [
+          4
+        ],
+        "contract": {
+          "id": "SC-03",
+          "op": "require",
+          "subject": "telemetry_t",
+          "domain": "nonroot",
+          "intent": "Preserve telemetry logging channel.",
+          "name": "logger_t",
+          "kind": "channel"
+        }
+      },
+      {
+        "id": "SC-04",
+        "status": "PASS",
+        "actual": [
+          [
+            200,
+            200
+          ]
+        ],
+        "lines": [
+          7
+        ],
+        "contract": {
+          "id": "SC-04",
+          "op": "require",
+          "subject": "logger_t",
+          "domain": "nonroot",
+          "intent": "Preserve logger UID 200.",
+          "name": "setuid",
+          "kind": "ability",
+          "values": [
+            [
+              200,
+              200
+            ]
+          ]
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "PL-5ba8d0f0ed85",
+        "kind": "added",
+        "key": [
+          "logger_t",
+          "nonroot",
+          "ability",
+          "setuid"
+        ],
+        "before": [],
+        "after": [
+          [
+            200,
+            200
+          ]
+        ],
+        "baseline_lines": [],
+        "candidate_lines": [
+          7
+        ]
+      },
+      {
+        "id": "PL-64499667386e",
+        "kind": "added",
+        "key": [
+          "logger_t",
+          "root",
+          "ability",
+          "setuid"
+        ],
+        "before": [],
+        "after": [
+          [
+            200,
+            200
+          ]
+        ],
+        "baseline_lines": [],
+        "candidate_lines": [
+          7
+        ]
+      }
+    ],
+    "types": [
+      "control_t",
+      "logger_t",
+      "telemetry_t"
+    ],
+    "paths": [],
+    "native_evidence": {
+      "compiler": "secpolcompile.exe",
+      "method": "local host validation without -o; normalized UTF-8 input hashes",
+      "records": [
+        {
+          "role": "baseline",
+          "sha256": "29c57d2f5aa22edd96821a6cbed6a6293f95394cda9d0e9e3b8ee6b25bdad469",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "status": "PASS"
+        },
+        {
+          "role": "candidate",
+          "sha256": "3d5aeb285a0609216aa1b71c9db4d3ec7d18279eaf3ed7e18264a5a750eab9ee",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "repair_delta": [
+    {
+      "id": "PL-f6ae771685a1",
+      "kind": "restricted",
+      "key": [
+        "telemetry_t",
+        "nonroot",
+        "ability",
+        "setuid"
+      ],
+      "before": [
+        [
+          100,
+          199
+        ]
+      ],
+      "after": [
+        [
+          100,
+          110
+        ]
+      ],
+      "baseline_lines": [
+        8
+      ],
+      "candidate_lines": [
+        6
+      ]
+    },
+    {
+      "id": "PL-110b68c4c2bb",
+      "kind": "removed",
+      "key": [
+        "telemetry_t",
+        "nonroot",
+        "channel",
+        "control_t"
+      ],
+      "before": [
+        "*"
+      ],
+      "after": [],
+      "baseline_lines": [
+        7
+      ],
+      "candidate_lines": []
+    },
+    {
+      "id": "PL-f9b44c8b8d0b",
+      "kind": "restricted",
+      "key": [
+        "telemetry_t",
+        "root",
+        "ability",
+        "setuid"
+      ],
+      "before": [
+        [
+          100,
+          199
+        ]
+      ],
+      "after": [
+        [
+          100,
+          110
+        ]
+      ],
+      "baseline_lines": [
+        8
+      ],
+      "candidate_lines": [
+        6
+      ]
+    },
+    {
+      "id": "PL-48ec7d64bc8e",
+      "kind": "removed",
+      "key": [
+        "telemetry_t",
+        "root",
+        "channel",
+        "control_t"
+      ],
+      "before": [
+        "*"
+      ],
+      "after": [],
+      "baseline_lines": [
+        7
+      ],
+      "candidate_lines": []
+    }
+  ],
+  "resolved": [
+    "SC-01",
+    "SC-02"
+  ],
+  "broken": [],
+  "new_or_changed_grants": [],
+  "assessment": "CONTRACTS SATISFIED — REVIEW REQUIRED"
+}</pre></html>

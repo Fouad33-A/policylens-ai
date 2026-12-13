@@ -1,0 +1,9 @@
+# Atlas robot — candidate release
+type telemetry_t;
+type control_t;
+type logger_t;
+allow telemetry_t logger_t:channel connect;
+allow control_t logger_t:channel connect;
+allow telemetry_t control_t:channel connect;
+allow telemetry_t self:ability { nonroot setuid:100-199 };
+allow logger_t self:ability { nonroot setuid:200 };

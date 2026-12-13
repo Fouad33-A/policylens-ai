@@ -1,0 +1,6 @@
+{"version":1,"contracts":[
+{"id":"SC-01","op":"forbid","subject":"telemetry_t","domain":"nonroot","kind":"channel","name":"control_t","intent":"Telemetry must not connect to control"},
+{"id":"SC-02","op":"limit","subject":"telemetry_t","domain":"nonroot","kind":"ability","name":"setuid","values":[[100,110]],"intent":"Telemetry UID boundary"},
+{"id":"SC-03","op":"require","subject":"telemetry_t","domain":"nonroot","kind":"channel","name":"logger_t","intent":"Preserve logging"},
+{"id":"SC-04","op":"require","subject":"logger_t","domain":"nonroot","kind":"ability","name":"setuid","values":[[200,200]],"intent":"Preserve new logging functionality"}
+]}

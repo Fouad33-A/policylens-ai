@@ -1,0 +1,52 @@
+{
+  "evidence_type": "owner_operated_native_compiler_check",
+  "utc": "2026-12-12T20:43:26.545420+00:00",
+  "sdk_version_operator_reported": "8.0.6",
+  "compiler_sha256": "a4fd116353bfdbd33afccc752ad3f8c44ce1dc63b8cc609231c46ca70caddba1",
+  "expected": {
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "corrected": "PASS",
+    "invalid": "FAIL"
+  },
+  "pattern_matches": true,
+  "acceptance": "REVIEW_REQUIRED",
+  "limitation": "Review authentic diagnostics of invalid fixture before accepting. Compilation is not runtime verification. No automatic release gate change.",
+  "compiler": "secpolcompile.exe",
+  "method": "local host validation without -o; normalized UTF-8 input hashes",
+  "records": [
+    {
+      "role": "baseline",
+      "sha256": "29c57d2f5aa22edd96821a6cbed6a6293f95394cda9d0e9e3b8ee6b25bdad469",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "role": "candidate",
+      "sha256": "f9c96473b8c6a50b1ff3b455ec0b2abe0373ec373a75cfba824776c7eebb0672",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "role": "corrected",
+      "sha256": "05610a5e3ee7128e2a168a4795476e7d3fc9b6a6dbd99b8b95fc69d7a5a748bd",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "role": "invalid",
+      "sha256": "bb6cfa1a36ff15b3a244e844f9ceefb9a8e03b39bac416bd2a7d1c5831dd7762",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "invalid.txt:2:19: error: undefined type 'missing_t'\r\n1 error, 0 warnings\r\n",
+      "status": "FAIL"
+    }
+  ],
+  "redaction": "Local temporary directory path removed from invalid fixture diagnostic; other fields unchanged."
+}

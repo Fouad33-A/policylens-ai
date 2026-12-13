@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-12T20:48:46.149207+00:00",
+  "sdk_version_operator_reported": "8.0.6",
+  "compiler_sha256": "a4fd116353bfdbd33afccc752ad3f8c44ce1dc63b8cc609231c46ca70caddba1",
+  "compiler": "secpolcompile.exe",
+  "method": "local host validation without -o; normalized UTF-8 input hashes",
+  "records": [
+    {
+      "role": "live_ai_corrected",
+      "sha256": "3d5aeb285a0609216aa1b71c9db4d3ec7d18279eaf3ed7e18264a5a750eab9ee",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ]
+}

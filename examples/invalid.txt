@@ -1,0 +1,2 @@
+type telemetry_t;
+allow telemetry_t missing_t:channel connect;
