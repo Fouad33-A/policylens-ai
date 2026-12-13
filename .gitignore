@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+*.gguf
+native-evidence.json
+
+.env
+.env.*
+*secret*
+*credential*
+cloud-live-evidence*.json
+*.zip
+native-*.json
+policylens-evidence*.json
+policylens-report*.html
